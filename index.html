@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YouTube Clone</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    
+</head>
+<body>
+
+
+    <header>
+        <div class="header-left">
+            <div class="menu-btn" onclick="toggleSidebar()">
+                <span class="material-icons">menu</span>
+            </div>
+            <div class="logo" onclick="goHome()">
+                <span class="material-icons logo-icon">play_circle_filled</span>
+                YouTube
+            </div>
+        </div>
+
+        <div class="header-center">
+            <div class="search-box">
+                <input type="text" placeholder="Search">
+                <button class="search-btn">
+                    <span class="material-icons">search</span>
+                </button>
+            </div>
+        </div>
+
+        <div class="header-right">
+            <span class="material-icons" style="cursor: pointer;">video_call</span>
+            <span class="material-icons" style="cursor: pointer;">notifications</span>
+            <div class="user-avatar">U</div>
+        </div>
+    </header>
+
+    
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-link" onclick="goHome()">
+            <span class="material-icons">home</span>
+            <span>Home</span>
+        </div>
+        <div class="sidebar-link">
+            <span class="material-icons">explore</span>
+            <span>Shorts</span>
+        </div>
+        <div class="sidebar-link">
+            <span class="material-icons">subscriptions</span>
+            <span>Subscriptions</span>
+        </div>
+        <hr>
+        <div class="sidebar-link">
+            <span class="material-icons">video_library</span>
+            <span>Library</span>
+        </div>
+        <div class="sidebar-link">
+            <span class="material-icons">history</span>
+            <span>History</span>
+        </div>
+    </div>
+
+
+    <div class="main-content" id="main-content">
+        
+    
+        <div class="tags-container" id="tags-container">
+            <div class="tag active">All</div>
+            <div class="tag">Gaming</div>
+            <div class="tag">Music</div>
+            <div class="tag">Live</div>
+            <div class="tag">News</div>
+            <div class="tag">Programming</div>
+            <div class="tag">Podcasts</div>
+            <div class="tag">Comedy</div>
+            <div class="tag">Recently uploaded</div>
+            <div class="tag">New to you</div>
+        </div>
+
+        
+        <div class="video-grid" id="home-grid">
+            
+        
+            <div class="video-card" onclick="playVideo('https://www.w3schools.com/html/mov_bbb.mp4', 'Big Buck Bunny', 'Blender Foundation', '1.2M views')">
+                <div class="thumbnail-container">
+                    <video muted loop src="https://www.w3schools.com/html/mov_bbb.mp4" onmouseover="this.play()" onmouseout="this.pause()"></video>
+                </div>
+                <div class="video-info">
+                    <img src="https://picsum.photos/seed/bunny/50/50" class="channel-icon" alt="Channel">
+                    <div class="video-details">
+                        <h3>Big Buck Bunny - Official 4K Ultra HD Video</h3>
+                        <p>Blender Foundation • 1.2M views • 2 years ago</p>
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="video-card" onclick="playVideo('https://www.w3schools.com/html/movie.mp4', 'Nature Scenery', 'Nature Channel', '500K views')">
+                <div class="thumbnail-container">
+                    <video muted loop src="https://www.w3schools.com/html/movie.mp4" onmouseover="this.play()" onmouseout="this.pause()"></video>
+                </div>
+                <div class="video-info">
+                    <img src="https://picsum.photos/seed/nature/50/50" class="channel-icon" alt="Channel">
+                    <div class="video-details">
+                        <h3>Relaxing Nature Scenery - Birds and Trees</h3>
+                        <p>Nature Channel • 500K views • 5 months ago</p>
+                    </div>
+                </div>
+            </div>
+
+        
+            <div class="video-card" onclick="playVideo('https://www.w3schools.com/html/mov_bbb.mp4', 'Switzerland Alpine Life', 'Travillage', '1.2M views')">
+                <div class="thumbnail-container">
+                    <!-- Using a placeholder video for demo, use your local path: src="WhatsApp Video 2026-02-02 at 1.17.36 PM.mp4" -->
+                    <video muted loop src="https://www.w3schools.com/html/mov_bbb.mp4" onmouseover="this.play()" onmouseout="this.pause()"></video>
+                </div>
+                <div class="video-info">
+                    <img src="https://picsum.photos/seed/swiss/50/50" class="channel-icon" alt="Channel">
+                    <div class="video-details">
+                        <h3>Switzerland Alpine Life</h3>
+                        <p>Travillage • 1.2M views</p>
+                    </div>
+                </div>
+            </div>
+
+            
+             <div class="video-card" onclick="playVideo('https://www.w3schools.com/html/movie.mp4', 'Ocean Waves', 'Blue Planet', '2.5M views')">
+                <div class="thumbnail-container">
+                    <video muted loop src="https://www.w3schools.com/html/movie.mp4" onmouseover="this.play()" onmouseout="this.pause()"></video>
+                </div>
+                <div class="video-info">
+                    <img src="https://picsum.photos/seed/ocean/50/50" class="channel-icon" alt="Channel">
+                    <div class="video-details">
+                        <h3>Deep Blue Ocean Waves 4K</h3>
+                        <p>Blue Planet • 2.5M views • 1 week ago</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        
+        <div id="watch-page">
+            <!-- Left Column: Player & Info -->
+            <div class="primary-column">
+                <div class="video-player-container">
+                    <!-- Main Video Player -->
+                    <video id="main-player" controls style="width: 100%; height: 100%; background: black;">
+                        Your browser does not support the video tag.
+                    </video>
+                </div>
+                
+                <h2 class="video-title" id="player-title">Video Title Goes Here</h2>
+                
+                <div class="video-controls-row">
+                    <div class="channel-owner-info">
+                        <img src="" id="player-channel-icon" class="channel-icon">
+                        <div class="owner-details">
+                            <h4 id="player-channel-name">Channel Name</h4>
+                            <span id="player-sub-count">1.5M subscribers</span>
+                        </div>
+                        <button class="subscribe-btn" onclick="toggleSubscribe(this)">Subscribe</button>
+                    </div>
+                    
+                    <div class="action-buttons">
+                        <button class="action-btn">
+                            <span class="material-icons">thumb_up</span> 12K
+                        </button>
+                        <button class="action-btn">
+                            <span class="material-icons">thumb_down</span>
+                        </button>
+                        <button class="action-btn">
+                            <span class="material-icons">share</span> Share
+                        </button>
+                        <button class="action-btn">
+                            <span class="material-icons">download</span> Download
+                        </button>
+                    </div>
+                </div>
+
+                <div class="description-box" id="player-desc">
+                    This is the description of the video. You can add details about the content here.<br><br>
+                    100K views • Uploaded today
+                </div>
+            </div>
+
+            
+            <div class="secondary-column" id="rec-list">
+                <!-- Javascript will populate this or you can hardcode similar to home grid -->
+                <!-- Sample Rec 1 -->
+                <div class="rec-video-card">
+                    <div class="rec-thumbnail">
+                         <video muted loop src="https://www.w3schools.com/html/mov_bbb.mp4" onmouseover="this.play()" onmouseout="this.pause()"></video>
+                    </div>
+                    <div class="rec-info">
+                        <h4>Big Buck Bunny Remastered</h4>
+                        <p>Blender Foundation</p>
+                        <p>1.4M views</p>
+                    </div>
+                </div>
+        
+                <div class="rec-video-card">
+                    <div class="rec-thumbnail">
+                         <video muted loop src="https://www.w3schools.com/html/movie.mp4" onmouseover="this.play()" onmouseout="this.pause()"></video>
+                    </div>
+                    <div class="rec-info">
+                        <h4>Calm River Sounds</h4>
+                        <p>Nature Relaxation</p>
+                        <p>800K views</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // DOM Elements
+        const sidebar = document.getElementById('sidebar');
+        const mainContent = document.getElementById('main-content');
+        const homeGrid = document.getElementById('home-grid');
+        const tagsContainer = document.getElementById('tags-container');
+        const watchPage = document.getElementById('watch-page');
+        const mainPlayer = document.getElementById('main-player');
+        const playerTitle = document.getElementById('player-title');
+        const playerChannelName = document.getElementById('player-channel-name');
+        const playerChannelIcon = document.getElementById('player-channel-icon');
+
+
+        function toggleSidebar() {
+            // Check if currently in "collapsed" state (on desktop) or hidden (mobile)
+            if (window.innerWidth > 1000) {
+                sidebar.classList.toggle('collapsed');
+                if (sidebar.classList.contains('collapsed')) {
+                    mainContent.style.marginLeft = '0';
+                } else {
+                    mainContent.style.marginLeft = '240px';
+                }
+            } else {
+        
+                sidebar.classList.toggle('active-mobile');
+            }
+        }
+
+    
+        function playVideo(videoSrc, title, channel, views) {
+            
+            homeGrid.classList.add('hidden');
+            tagsContainer.classList.add('hidden');
+            
+        
+            watchPage.style.display = 'grid'; // Use grid to maintain layout
+            watchPage.classList.remove('hidden');
+
+    
+            mainPlayer.src = videoSrc;
+            mainPlayer.play(); // Auto play when opened
+
+        
+            playerTitle.innerText = title;
+            playerChannelName.innerText = channel;
+            
+        
+            playerChannelIcon.src = `https://picsum.photos/seed/${channel}/50/50`;
+
+        
+            const subBtn = document.querySelector('.subscribe-btn');
+            subBtn.innerText = "Subscribe";
+            subBtn.style.backgroundColor = "white";
+            subBtn.style.color = "black";
+
+
+            window.scrollTo(0, 0);
+        }
+
+    
+        function goHome() {
+    
+            mainPlayer.pause();
+            mainPlayer.src = "";
+
+        
+            homeGrid.classList.remove('hidden');
+            tagsContainer.classList.remove('hidden');
+
+        
+            watchPage.style.display = 'none';
+            watchPage.classList.add('hidden');
+
+
+            window.scrollTo(0, 0);
+        }
+
+        function toggleSubscribe(btn) {
+            if (btn.innerText === "Subscribe") {
+                btn.innerText = "Subscribed";
+                btn.style.backgroundColor = "#272727";
+                btn.style.color = "white";
+            } else {
+                btn.innerText = "Subscribe";
+                btn.style.backgroundColor = "white";
+                btn.style.color = "black";
+            }
+        }
+    </script>
+</body>
+</html>
